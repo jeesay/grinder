@@ -1,3 +1,7 @@
 # GRINDER : **G**raphical **R**untime **I**nterface for **N**ode-based **D**ynamic cryo-**E**M **R**ecipes
 
-Grinder client
+Meta-package for:
+
+- `grinder-core`
+- `grinder-client`
+- `grinder-server`
