@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+src/grinder/main.py
+src/grinder.egg-info/PKG-INFO
+src/grinder.egg-info/SOURCES.txt
+src/grinder.egg-info/dependency_links.txt
+src/grinder.egg-info/entry_points.txt
+src/grinder.egg-info/requires.txt
+src/grinder.egg-info/top_level.txt
