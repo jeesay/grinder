@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Grinder v0.2</title>
+  <link rel="stylesheet" href="/static/css/grinder.css" type="text/css">
+  <link rel="stylesheet" href="/static/css/grinder_filechooser.css" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Asap+Condensed&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css"-->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <base href="./">
+
+
+  <script type="importmap">
+    {
+        "imports": {
+            "apache-arrow":  "https://esm.sh/apache-arrow@17",
+            "arquero":       "https://esm.sh/arquero@6",
+            "three":         "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="/static/src/main.js"></script>
+</head>
+<body>
+  <header>
+  <nav class="menubar">
+    <div class="main-menu">
+      <ul>
+        <li><a href="#"><i class="nav-icon bi bi-list"></i></a>
+          <ul>
+            <li>Preferences</li>
+            <li>About...</li>
+          </ul>
+        </li>
+      </ul>
+      
+    </div>
+    <div class="project-name">
+      <ul>
+        <li><a id="connect" href="#"><i class="nav-icon bi bi-wifi-off"></i><span>Unconnected</span></a></li>
+        <li id="project_id">
+          <i class="nav-icon bi bi-building-gear" title="Project Name"></i>
+          <span>No Project</span>
+        </li>
+        <li id="branch_id">
+            <a href="#">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M11.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm-2.25.75a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.492 2.492 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25zM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM3.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0z"></path>
+              </svg>
+              <span>No Branch</span>
+          </a>
+        </li>
+<!--
+          <div class="dropdown">
+            <button class="btn-branch">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M11.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm-2.25.75a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.492 2.492 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25zM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM3.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0z"></path>
+              </svg>
+              <span>main</span>
+              <span class="dropdown-caret"></span>
+            </button>
+
+            <div id="branchDropdown" class="dropdown-menu">
+              <div class="dropdown-header">
+                Switch branches/tags
+                <span class="close-btn">&times;</span>
+              </div>
+              <div class="dropdown-input-container">
+                <input type="text" placeholder="Filter branches/tags" id="branchInput">
+              </div>
+              <div class="dropdown-list">
+                <a href="#" class="branch-item selected">main</a>
+                <a href="#" class="branch-item">develop</a>
+                <a href="#" class="branch-item">feature/ui-update</a>
+                <a href="#" class="branch-item">v1.0-release</a>
+                <a href="#" class="branch-item">hotfix-patch</a>
+              </div>
+            </div>
+          </div>
+-->
+<!-- i class="nav-icon bi bi-usb-symbol" title="Current Branch"></i><span>master</span></a -->
+
+        <li id="job_id"><a href="#"><i class="nav-icon bi bi-gear" title="Current Job"></i><span>No Job</span></a></li>
+        <li id="tag_id"><a href="#"><i class="nav-icon bi bi-tag" title="Current Tag"></i><span>No Tag</span></a></li>
+        <li id="loc_id"><a href="#"><i class="nav-icon bi bi-geo-alt" title="Current Menu Item"></i><span>No Loc</span></a></li>
+      </ul>
+    </div>
+    <div class="actions">
+      <ul>
+        <li id="job_run" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-send" title="Run Job"></i></a></li>
+        <li id="job_stop" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-sign-stop" title="Stop Job"></i></a></li>
+        <li id="job_cont" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-arrow-repeat" title="Continue Job"></i></a></li>
+        <li id="job_schd" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-clock" title="Schedule Job"></i></a></li>
+        <li id="job_dupl" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-copy" title="Duplicate Job"></i></a></li>
+        <li id="job_mod" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-pencil-square" title="Overwrite Job"></i></a></li>
+        <li id="job_rm" class="job_action hidden"><a href="#"><i class="nav-icon bi bi-trash" title="Remove Job"></i></a></li>
+        <li id="job_lock" class="status hidden"><a href="#"><i class="nav-icon bi bi-lock-fill" title="Lock"></i></a></li>
+        <li id="job_running" class="status hidden"><a href="#"><i class="nav-icon bi bi-person-walking" title="Running"></i></a></li>
+        <li id="job_pending" class="status hidden"><a href="#"><i class="nav-icon bi bi-person-standing"  title="Pending"></i></a></li>
+        <li id="job_none" class="status"><a href="#"><i class="nav-icon bi bi-wifi-off"  title="No project"></i></a></li>
+      </ul>
+    </div>
+          <!--
+
+          <li class="top_menu"><a href="#">File</a>
+            <ul>
+              <li><a  id="new_project"href="#">Re-read pipeline</a></li>
+              <li><a  id="new_project"href="#">Edit project note</a></li>
+              <li><a  id="new_project"href="#">Print all notes</a></li>
+              <li><a  id="new_project"href="#">Remake .Nodes/</a></li>
+              <li><a  id="new_project"href="#">Display</a></li>
+              <li><a  id="new_project"href="#">Show initial screen</a></li>
+              <li><a id="empty_trash" href="#">Empty Trash</a></li>
+              <li><a id="quit" href="#">Quit</a></li>
+            </ul>
+          </li>
+          <li class="top_menu"><a href="#">Jobs</a>
+            <ul>
+              <li><a  id="new_project"href="#">Save job.star</a></li>
+              <li><a  id="new_project"href="#">Load job.star</a></li>
+              <li><a  id="new_project"href="#">Order alphabetically</a></li>
+              <li><a  id="new_project"href="#">Order chronologically</a></li>
+              <li><a  id="new_project"href="#">Undelete job(s)</a></li>
+              <li><a  id="new_project"href="#">Toggle overwrite button</a></li>
+              <li><a id="empty_trash" href="#">Run scheduled jobs</a></li>
+              <li><a id="empty_trash" href="#">Stop running scheduled jobs</a></li>
+              <li><a id="empty_trash" href="#">Gently clean all jobs</a></li>
+              <li><a id="empty_trash" href="#">Harshly clean all jobs</a></li>
+            </ul>
+          </li>
+          <li class="top_menu"><a href="#">Help</a>
+          <ul>
+              <li><a  id="help"href="#"> Help</a></li>
+              <li><a id="about" href="#">About...</a></li>
+            </ul>
+          </li>
+                    -->
+
+  </nav>
+  </header>
+  <div class="wrapper">
+    <aside class="tools">
+      <nav class="main-menu">
+        <ul></ul>
+      </nav>
+    </aside>
+    <main>
+      <section id="main-panel" class="tabs">
+      </section>
+    </main>
+    <aside class="jobs">
+      <nav class="main-menu">
+        <ul>
+          <li class="menu-item">
+            <a class="nav-row"><i class="nav-icon bi bi-list-ol"></i><span class="nav-text">Job List</span></a>
+            <ul id="joblist" class="submenu"></ul>
+          </li>
+          <li class="menu-item">
+            <a class="nav-row"><i class="nav-icon bi bi-folder2"></i><span class="nav-text">Job Folders</span></a>
+            <ul id="jobfolder" class="submenu"></ul>
+          </li>
+          <li class="menu-item">
+            <a class="nav-row"><i class="nav-icon bi bi-git"></i><span class="nav-text">Workflow</span></a>
+            <ul id="workflow" class="submenu">
+              <li>
+                <a class="nav-row">
+                  <svg class="nav-icon width="24" height="24" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M11.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm-2.25.75a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.492 2.492 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25zM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM3.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0z"></path>
+                  </svg>
+                  <span class="nav-text">Branches</span>
+                </a>
+                <ul>
+                  <li>All branches</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+  </div>
+  <footer>
+    <p>Grinder version 0.2</p>
+  </footer>
+
+<!-- File Chooser   -->
+  <dialog id="file-popup" class="popup-overlay" aria-labelledby="dialog_title" aria-describedby="dialog_description">
+    <div class="popup-content">
+        <div class="popup-header">
+            <div id="breadcrumb-wrapper" class="breadcrumbs-wrapper">
+                <div id="breadcrumb-more" class="breadcrumb-more hidden">
+                    <span class="breadcrumb-item">...</span>
+                    <div id="more-menu" class="more-menu"></div>
+                </div>
+                <span class="breadcrumb-separator more-sep hidden">&gt;</span>
+                
+                <div id="breadcrumb-container" class="breadcrumbs">
+                    </div>
+            </div>
+            <input type="text" id="file-search" placeholder="Search...">
+            <button id='close-popup-btn' class="close-btn">&times;</button>
+        </div>
+        
+        <div id="file-list" class="tree-container"></div>
+
+        <div class="popup-footer">
+            <div class="status-left">
+                <span id="folder-info" class="count-label">0 items</span>
+            </div>
+            <div class="status-center">
+                <span id="selection-info" class="selection-label"></span>
+            </div>
+            <div class="action-buttons">
+                <button id='cancel-btn' class="btn btn-cancel">Cancel</button>
+                <button id="open-btn" class="btn btn-open" disabled>Open</button>
+            </div>
+        </div>
+    </div>
+  </dialog>
+
+  <!-- Alert, browser, Popup, etc. -->
+  <dialog id="gdrAlert">
+    <div class="dialog-header">
+      <span><i class="bi bi-exclamation-triangle"></i> Attention</span>
+      <button class="close-icon-btn" onclick="document.getElementById('gdrAlert').close()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <p>No message</p>
+    </div>
+
+    <div class="dialog-footer">
+      <button class="btn-primary" onclick="document.getElementById('gdrAlert').close()">OK</button>
+    </div>
+  </dialog>
+
+  <dialog id= "popup" class="popup">
+      <div class="header">
+      <nav>
+        <ul>
+        <li id="dialog_title">Info</li>
+        <li><span class="space"></span></li>
+        <li><a id="close_dialog" href="#"><i class="bi bi-x-circle"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+</dialog>
+<!-- Spinner -->
+<div id="spinner" class="hidden">
+    <span class="loader"></span>
+</div>
+<script type="module">
+  import {buildSidebar} from "/static/src/job.js";
+  import {run_job} from "/static/src/main.js";
+  import {filterFiles,togglePopup,handleOpen} from "/static/src/browse.js";
+  
+ 
+  /********************* MAIN *********************/
+  
+  await buildSidebar('/static','/spa/grinder_spa.star');
+
+  // section.querySelector('li#home').checked = true; // First child
+  // Add events
+
+  // Initial call within renderFileList to show folder count even if no file is selected
+  // updateFooterStatus(data);
+
+  // Bind the search input
+  document.getElementById('file-search').addEventListener('input', filterFiles);
+
+  // Bind the toggle/cancel buttons
+  document.getElementById('cancel-btn').addEventListener('click', togglePopup);
+  document.getElementById('close-popup-btn').addEventListener('click', togglePopup);
+
+  // Bind the open button
+  document.getElementById('open-btn').addEventListener('click', handleOpen);
+
+  // Bind events to actions toolbar
+  document.querySelector('#job_run a').addEventListener('click', (ev) => run_job());
+
+  /***** Obsolete ?
+  // Jobs panel
+  function toggleSidebar() {
+    const sidebar = document.getElementById('joblist');
+    const icon = document.getElementById('toggleIcon');
+    
+    sidebar.classList.toggle('collapsed');
+
+    // Change the symbol based on state
+    if (sidebar.classList.contains('collapsed')) {
+      icon.innerText = '<<<'; // Pointing to the main content
+    } else {
+      icon.innerText = '>>>'; // Pointing to the border
+    }
+  }
+
+  function toggleDropdown() {
+    document.getElementById("branchDropdown").classList.toggle("show");
+  }
+
+  document.querySelector(".dropdown .btn-branch").addEventListener('click',toggleDropdown);
+  document.querySelector(".dropdown .close-btn").addEventListener('click',toggleDropdown);
+
+  // Close the dropdown if the user clicks outside of it
+  window.onclick = function(event) {
+    if (!event.target.closest('.dropdown')) {
+      var dropdowns = document.getElementsByClassName("dropdown-menu");
+      for (var i = 0; i < dropdowns.length; i++) {
+        var openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  }
+*/
+
+
+  /************* HOMEPAGE *************/
+
+    // Go to Home, first
+  document.querySelector('aside #home').click();
+  document.querySelector('#home .nav-text').click();
+
+</script>
+
+</body>
+</html>
+
+<!-- Custom Dropdown Structure 
+ https://blog.logrocket.com/creating-custom-select-dropdown-css/ 
+ https://freefrontend.com/css-select-boxes/
+ -->

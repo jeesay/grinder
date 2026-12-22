@@ -1,0 +1,33 @@
+data_
+#
+_id       3d_tools
+_label    Tools
+_icon     bi-tools
+_widget   section  
+_index    4
+_parent   3d
+#
+loop_
+_tabs.id
+_tabs.label
+_tabs.icon
+_tabs.widget
+_tabs.default
+_tabs.help
+tool0      'Tools'   bi-tools tab  ? ?
+#
+loop_
+_tool0.id
+_tool0.label 
+_tool0.icon
+_tool0.widget 
+_tool0.default
+_tool0.parent
+_tool0.help
+ab_initio     'Ab initio'           bi-box       fieldset ? 3d_tools ?
+class_3d      '3D Classification'   bi-boxes     fieldset ? 3d_tools ?
+refine        'Refinement'          bi-crosshair fieldset ? 3d_tools ?
+
+
+
+

@@ -1,0 +1,66 @@
+aside.jobs {
+  width: 250px; /* Default width */
+  min-width: 100px; /* Prevent it from disappearing */
+  max-width: 600px; /* Prevent it from taking over the screen */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+aside.jobs {
+  border-left: 1px solid #ddd; /* Optional: adds a visual "border" */
+  /* position: sticky; */
+  height: 100vh; /* Keeps the sidebar height fixed to the viewport */
+  border-left: 1px solid #ddd;
+  transition: width 0.3s ease; /* Smooth sliding effect */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* When this class is added via JS, the sidebar shrinks */
+.jobs.collapsed {
+  width: 0;
+  border-left: none;
+}
+
+/* Hide content when collapsed so it doesn't look messy */
+.jobs.collapsed .sidebar-content {
+  display: none;
+}
+
+/* The vertical tab/button */
+.toggle-btn {
+  position: absolute;
+  left: -30px; /* Moves the button to the outside left edge */
+  top: 20px;
+  width: 30px;
+  height: 60px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px 0 0 5px; /* Rounded corners on the left only */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+aside.jobs label{
+  font-size: 1.6em;
+}
+
+/* aside ul {
+  width: 15%;
+  float: right;
+  position: unset;
+  font-size: 0.8em;
+}
+
+aside li {
+  padding: 0px 0px;
+}
+aside a {
+  padding: 0px 10px;
+} */

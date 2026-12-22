@@ -1,0 +1,1642 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-family: 'Asap Condensed',sans-serif;
+  /* Define widths here */
+  --menubar-height: 40px;
+  --sidebar-width-collapsed: 60px;
+  --sidebar-width-expanded: 200px;
+  --transition-speed: 0.4s;
+  --bg-color-main: #333;
+  --bg-color-sub: #444;
+}
+
+body {
+  font-family: 'Asap Condensed', sans-serif;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  line-height: 1.618em;
+}
+
+body, ul, li{
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+/*
+  width: 85%;
+  height: 100vh;
+*/
+  display: flex;
+
+  margin: 0 auto;
+}
+
+/* Menubar */
+
+.menubar {
+  display: flex;
+  justify-content: space-between; /* This creates the three-part split */
+  align-items: center;            /* Vertically centers everything */
+  padding: 0 20px;
+  height: 50px;
+  background-color: #333;
+  color: white;
+}
+
+.menubar ul {
+  list-style: none;
+  background-color: #444;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+
+.menubar a {
+  text-decoration: none;
+  color: #fff;
+  display: block;
+  padding-left: 10px;
+/*  border-bottom: 1px solid #888; */
+  transition: .3s background-color;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  background-color: #2ecc71; /* Green for connected */
+  border-radius: 50%;
+}
+
+.project-name {
+  font-weight: normal;
+  font-size: 1.0rem;
+}
+
+.project-name li {
+  padding: 0 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+}
+
+/*
+header,.inner,footer {
+  display : table-row;
+}
+
+header nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 99;
+}
+header nav ul {
+  list-style: none;
+  background-color: #444;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+}
+
+header nav li {
+  display: inline-block;
+  font-size: 1.0em;
+  line-height: 30px;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+
+header nav a {
+  text-decoration: none;
+  color: #fff;
+  display: block;
+  padding-left: 10px;
+  border-bottom: 1px solid #888;
+  transition: .3s background-color;
+}
+
+header nav a:hover {
+  background-color: #005f5f;
+}
+
+header nav a.active {
+  background-color: #aaa;
+  color: #444;
+  cursor: default;
+}
+*/
+/* Sub Menus */
+header nav > ul > li > ul > li {
+  font-size: 0.9em;
+}
+
+/* Sub sub Menus */
+header nav > ul > li > ul > li > ul > li {
+  font-size: 0.8em; 
+}
+
+/* Footer */
+
+footer {
+  height: 20px;
+  background-color: #444;
+  font-size: 0.8em;
+  text-align: left;
+  color: #fff;
+  padding: 2px 10px 2px 10px;
+}
+
+
+/* aside */
+
+aside {
+  font-size: 1.2em;
+  /* font-weight: bold; */
+  background: #333;
+  z-index: 98;
+}
+
+aside ul{
+/*
+  width:15%; 
+  min-width: 100px;
+  position: fixed;
+*/
+
+  box-sizing: border-box;
+
+}
+
+aside nav > ul {
+  height: 100vh;
+  /* transform: translateY(55px); */
+}
+
+aside li{
+  list-style-type: none;
+  padding: 4px 10px 4px 0px;
+/*  border-bottom: 1px solid #222; */
+
+  /* text-align: center; */
+  cursor: pointer;
+  /* float: left; */
+/*  margin-left: 10px; */
+}
+
+aside.tools #connect {
+  font-weight: bold;
+  font-size: 20px;
+  color: red;
+}
+
+/*
+aside a{
+  color: #aaa;
+  text-decoration: none;
+  padding: 10px 10px;
+}
+
+
+aside.tools i{
+  margin-right: 10px;
+}
+*/
+
+aside li.active{
+/*  background: #fff; #ddd; */
+  opacity: 1;
+  color: #222;
+}
+
+aside li:not(.active):hover {
+  background: #4c4c4c; /*#2c2c2c;*/
+}
+aside.tools img{
+  width: 30px;
+  opacity: 0.6;
+}
+aside li:hover img, .active img{
+  opacity: 1;
+}
+
+.resizer {
+  width: 5px;
+  cursor: col-resize;
+  background-color: #ddd;
+  transition: background-color 0.2s;
+}
+
+.resizer:hover {
+  background-color: #007bff; /* Highlights when hovering */
+}
+
+main {
+  flex: 1 1 auto;
+  /* margin-left: var(--sidebar-width-collapsed); */
+}
+
+/* Tabs */
+
+.tabs {
+  height: 100vh;
+  position: relative;
+  margin: 0; /* var(--menubar-height) 0; */
+  background: #acacac;; /* #1abc9c; */
+}
+.tabs::before,
+.tabs::after {
+  content: "";
+  display: table;
+}
+.tabs::after {
+  clear: both;
+}
+.tab {
+  float: left;
+}
+.tab-switch {
+  display: none;
+}
+.tab-label {
+  position: relative;
+  display: block;
+  line-height: 2.75em;
+  height: 3em;
+  padding: 0 1.618em;
+  background: #acacac;; /* #1abc9c; */
+  border-right: 0.125rem solid #888;
+  color: #fff;
+  cursor: pointer;
+  top: 0;
+  transition: all 0.25s;
+}
+.tab-label:hover {
+  top: -0.25rem;
+  transition: top 0.25s;
+}
+.tab-content {
+  width:100%;
+  min-height: 100vh;
+  position: absolute;
+  z-index: 1;
+  top: 2.75em;
+  left: 0;
+  padding: 1.618rem;
+  background: #fff;
+  color: #2c3e50;
+  border-bottom: 0.25rem solid #bdc3c7;
+  opacity: 0;
+  transition: all 0.35s;
+}
+
+.tab-content form label {
+  display: inline-block;
+  width: 150px;
+  text-align: right;
+  margin-right: 10px;
+}
+
+.tab-switch:checked + .tab-label {
+  background: #fff;
+  color: #2c3e50;
+  border-bottom: 0;
+  border-right: 0.125rem solid #fff;
+  transition: all 0.35s;
+  z-index: 1;
+  top: -0.0625rem;
+
+}
+.tab-switch:checked + label + .tab-content {
+  z-index: 2; /* old: 2 */
+  opacity: 1;
+  transition: all 0.35s;
+}
+
+
+.toolbar {
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 0.5em 0;
+    margin: 10px 0px;
+}
+
+.toolbar button {
+  margin: 0 10px;
+}
+
+/* Container to make the table scrollable on small screens */
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.custom-table {
+  border-collapse: collapse;
+  width: 50%;
+  /* font-family: sans-serif; */
+  font-size: 0.9rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+.custom-table thead tr {
+  background-color: #333333;
+  color: #ffffff;
+  text-align: left;
+  font-weight: bold;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 12px 15px;
+}
+
+/* Alternate Gray Rows (Zebra Striping) */
+.custom-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+/* Hover effect for better interactivity */
+.custom-table tbody tr:hover {
+  background-color: #ebebeb;
+  transition: background-color 0.2s ease;
+}
+
+/* Bottom border for the last row to give it a finished look */
+.custom-table tbody tr:last-of-type {
+  border-bottom: 2px solid #333333;
+}
+
+details {
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 0.5em 0.5em 0;
+    margin: 10px 0px;
+}
+
+summary {
+    font-weight: bold;
+    margin: -0.5em -0.5em 0;
+    padding: 0.5em;
+}
+
+details[open] {
+    padding: 0.5em;
+}
+
+details[open] summary {
+    border-bottom: 1px solid #aaa;
+    margin-bottom: 0.5em;
+}
+
+details[open] summary::before {
+  content: "";
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  cursor: auto;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  margin: 5px 0px;
+}
+
+/*.row:disabled > * {
+  background-color: #ccc;
+}
+*/
+
+.row label:first-child {
+    width: 15%;
+    display: inline-block;
+    text-align: right;
+    margin-right: 10px;
+}
+
+.row .parameter {
+  display: flex;
+  flex-direction: row;
+}
+
+.row .param-ro {
+  background-color: #c7dbf0;
+  padding: 4px 8px;
+  width: 220px;
+}
+.row blockquote {
+  border-left: solid 8px #007bff;
+  box-shadow: inset 2px 0 0 0 white;
+  background-color: #c7dbf0;
+  margin: 10px 0;
+  padding: 4px 10px;
+}
+
+.row blockquote p {
+  margin: 4px 0px;
+}
+
+/* Menubar 
+
+@media screen and (min-width: 650px) {
+  header nav li {
+    width: 160px;
+    border-bottom: none;
+    height: var(--menubar-height);
+    font-size: 1.2em;
+    display: inline-block;
+    margin-right: -4px;
+  }
+
+  header nav a {
+    border-bottom: none;
+  }
+*/
+  .helpmenu {
+    float:right;
+    list-style-type:none;
+  }
+
+  header nav > ul > li {
+    text-align: center;
+  }
+
+  header nav > ul > li > a {
+    padding-left: 0;
+  }
+
+  /* Sub Menus */
+  header nav li ul {
+    position: absolute;
+    display: none;
+    width: inherit;
+  }
+
+  header nav li:hover ul {
+    display: block;
+  }
+
+  header nav li ul li {
+    display: block;
+    height: 30px;
+    /*line-height: 40px;*/
+  }
+
+  /* Sub Sub Menus */
+
+  .submenu > a::after, .checkbox > a::after {
+    content: '\0025B8';
+    text-align: right;
+    float: right;
+    margin-right: 10px;
+  }
+
+  header nav li:hover > ul > li > ul {
+    position: absolute;
+    display: none;
+    width: inherit;
+  }
+
+  header nav li:hover > ul > li:hover > ul {
+    position:relative;
+    left: 100%;
+    top: -100%;
+    display: block;
+  }
+
+  /* Checkbox */
+
+  .checkbox_item > a::before {
+    content: '\02610';
+    margin-right: 10px;
+  }
+
+  .checked {
+      background-color: #ff5f5f;
+  }
+
+  .checked > a::before {
+    content: '\02713';
+    margin-right: 10px;
+
+  }
+
+  /* Separator */
+  header nav .separator {
+    height: 0px;
+    border-bottom: solid 1px #ccc;
+  }
+/* } */
+
+/* Various inputs */
+
+input[type=text], input[type=number], input[type=range], select {
+  width: 220px;
+}
+
+input[type=text] {
+  text-overflow: clip;
+  overflow: hidden;
+/*  text-align: left; */
+}
+
+.browse {
+  margin-left: 4px;
+}
+
+/* Fieldset */
+
+fieldset.inactive > *:not(:first-child)  {
+  font-style: italic;
+  color: #aaa;
+}
+
+fieldset.hidden {
+  display: none;
+}
+
+/* Switch */
+
+.switch {
+  margin-top: 10px;
+}
+
+.switch.inactive > *:not(:first-child)  {
+  font-style: italic;
+  color: #aaa;
+}
+
+.switch_button {
+  display: inline-block;
+}
+
+.switch_button input[type=checkbox] {
+  height: 0;
+  width: 0;
+  visibility: hidden;
+  float: left;
+}
+
+
+.switch_button label {
+  cursor: pointer;
+  text-indent: -9999px;
+  width: 50px;
+  height: 22px;
+  background: grey;
+  display: block;
+  border-radius: 12px;
+  position: relative;
+}
+
+.switch_button label:after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 9px;
+  transition: 0.3s;
+}
+
+.switch_button input:checked + label {
+  background: #bada55;
+}
+
+.switch_button input:checked + label:after {
+  left: calc(100% - 2px);
+  transform: translateX(-100%);
+}
+
+.switch_button input + label:active:after {
+  width: 48px;
+}
+
+
+/* Icons */
+
+i {
+  margin: 0px 5px;
+}
+
+/* Dropdown menu */
+
+.select-dropdown,
+.select-dropdown * {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.select-dropdown {
+  position: relative;
+  background-color: #E6E6E6;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.select-dropdown select {
+  font-family: 'Asap Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  max-width: 100%;
+  padding: 4px 24px 4px 10px;
+  border: none;
+  background-color: transparent;
+  appearance: none;
+  overflow: hidden;
+}
+
+.select-dropdown select:active, .select-dropdown select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.select-dropdown:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 0;
+  height: 0;
+  margin-top: -2px;
+  border-top: 5px solid #aaa;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+}
+
+/* Dropdown version 2.0 */
+
+.grinder-dropdown {
+  position: relative;
+  display: inline-block;
+  font-family: sans-serif;
+}
+
+/* Add padding to the right of the button to make room for the arrow */
+.grinder-dropdown .dropdown-trigger {
+  background: #3498db;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+  position: relative;
+  padding-right: 40px; 
+}
+
+/* Create the triangle */
+.grinder-dropdown .dropdown-trigger::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  /* Triangle shape */
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid white; /* The "down" arrow color */
+  
+  transition: transform 0.3s ease;
+}
+
+/* Rotate the triangle when the menu is open */
+/* This assumes you add an 'active' class to the trigger button via JS */
+.dropdown-trigger.active::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.grinder-dropdown .dropdown-trigger:hover {
+  background: #2980b9;
+}
+
+/* The Menu */
+.grinder-dropdown .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 160px;
+  background: white;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+  padding: 0;
+  margin: 5px 0 0 0;
+  list-style: none;
+  border-radius: 4px;
+  
+  /* Hidden by default */
+  display: none; 
+  z-index: 10;
+}
+
+/* Show class to be toggled by JS */
+.grinder-dropdown .dropdown-menu.show {
+  display: block;
+}
+
+.grinder-dropdown .dropdown-menu li a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #333;
+}
+
+.grinder-dropdown .dropdown-menu li a:hover {
+  background: #f1f1f1;
+}
+
+/* Range widget*/
+input[type=range] {
+}
+
+output {
+  background-color: #eee;
+  border: solid 1px gray;
+  border-radius: 4px;
+  padding: 0px 4px;
+  width: 60px;
+  justify-content: right;
+  display: flex;
+}
+
+.not-allowed {
+  cursor: not-allowed;
+}
+
+.range_text input[type=number] {
+  width: 285px;
+}
+
+.range-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Style for when the value is "Bypassing" the limits */
+.out-of-range {
+  border: 2px solid #ff4d4d !important;
+  color: #ff4d4d;
+  outline: none;
+  background-color: #fff0f0;
+}
+  
+.range-container input[type="number"] {
+  width: 70px;
+  padding: 5px;
+  transition: all 0.2s ease;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Job History Table */
+
+#jhistory {
+  width: 100%;
+}
+
+#jhistory_head {
+  background-color: black;
+  color: #eee;
+  text-align: center;
+  padding: 4px 0px;
+}
+
+#jhistory_body tr:nth-child(2n+1) {background: #eee}
+#jhistory_body tr:nth-child(2n) {background: #fff}
+
+/* Nav sidebar */
+
+.tools, .jobs {
+  position: sticky; /* fixed */;
+  box-sizing: inherit;
+  background-color:#333;
+  font-size: 1.0em;
+  line-height: 1.618em;
+  height: 100vh;
+  color: #ecf0f1;
+}
+
+.jobs {
+  right:0;
+  /* overflow-y:scroll; : Incompatible with submenu of sidebar */
+}
+
+
+aside {
+  top: var(--menubar-height); /* Height of menu|statusbar */ 
+}
+
+
+aside nav ul  {
+  width: var(--sidebar-width-collapsed);
+  transition: width var(--transition-speed) ease;
+  /* overflow: hidden; */
+  box-sizing: border-box;
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+  padding: 0;
+}
+aside nav ul:hover {
+  width: var(--sidebar-width-expanded);
+}
+aside nav li {
+  position: relative;
+  display: block;
+  list-style-type: none;
+}
+aside nav i {
+  padding: 0;
+  margin: 0;
+}
+
+aside nav ul:hover span {
+  opacity: 1;
+}
+
+/* 1. Highlighting the "Path": Keep the parent blue when child is hovered */
+.main-menu li:hover > a {
+  background-color: #4a4a4a; /* Lighter background */
+  color: #3498db;            /* Blue text/icon */
+  box-shadow: inset 4px 0 0 0 #3498db; /* The blue border-left (no-shift fix) */
+}
+
+/* 2. Optional: If you want the specific item the mouse is ON to be even brighter */
+.main-menu li a:hover {
+  background-color: #555; 
+  color: #5dade2; /* A slightly lighter blue for the exact target */
+}
+
+/* 3. Maintain the "Nudge" effect for the whole active path */
+.main-menu li:hover > a .nav-text {
+  padding-left: 5px;
+  transition: padding-left 0.2s ease;
+}
+.main-menu li a {
+  padding: 0px 15px;
+  color: #ecf0f1;
+  text-decoration:none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 2. Hover effect for the item background and text */
+.main-menu li > a:hover {
+  background-color: #4a4a4a; /* Lighter grey highlight */
+  color: #3498db;            /* Change text/icon color (e.g., a nice blue) */
+/*  padding-left: 5px;          Slight "nudge" effect to the right */
+/*  border-left: 4px solid #3498db;  Blue accent bar on the left */
+/* Adjust the '4px' to change the thickness of the line */
+  box-shadow: inset 4px 0 0 0 #3498db;
+}
+
+/* 3. Specifically highlighting the text span if you want it distinct */
+.main-menu li > a:hover .nav-text {
+  font-weight: bold;
+}
+
+.main-menu .nav-icon {
+  position:relative;
+  display:table-cell;
+  text-align:center;
+  padding: 0 10px 0 10px;
+  vertical-align:middle;
+  font-size:18px;
+
+}
+.main-menu span {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.main-menu .nav-text {
+  position: relative;
+  display: table-cell;
+  vertical-align: middle;
+  width: 200px;
+  
+  /* The Fix: */
+  white-space: nowrap;  /* Prevents "Pre-processing" from breaking into 2 lines */
+  overflow: hidden;      /* Keeps the text contained during the animation */
+}
+
+/* 1. Reset and Hide Submenus by default */
+.main-menu ul ul {
+  position: absolute;
+  /* This ensures it pops out exactly where the sidebar ends */
+  left: var(--sidebar-width-expanded); 
+  top: 0;
+  width: var(--sidebar-width-expanded);
+  background-color: var(--bg-color-sub);
+  /* Replace display:none with these */
+  visibility: hidden;
+  opacity: 0;
+  
+  /* Add a delay to the transition */
+  /* This waits 0.3s (slightly less than the sidebar's 0.4s) before showing */
+  transition: opacity 0.2s ease, visibility 0s linear 0.3s;
+  padding: 5px 0px;
+  z-index: 100;
+
+  /* The "Floating" Effect */
+  /* Offset-x | Offset-y | Blur-radius | Spread-radius | Color */
+  box-shadow: 10px 5px 20px rgba(0, 0, 0, 0.5);
+  
+  /* Optional: adds a very faint light border on the top and left 
+    to simulate a light source hitting the edge */
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.jobs .main-menu ul ul {
+  left: unset;
+  right: var(--sidebar-width-expanded); 
+
+  /* The "Floating" Effect */
+  /* Offset-x | Offset-y | Blur-radius | Spread-radius | Color */
+  box-shadow: -10px -5px 20px rgba(0, 0, 0, 0.5);
+  
+  /* Optional: adds a very faint light border on the top and left 
+    to simulate a light source hitting the edge */
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+/* 2. Show Submenu on Hover */
+.main-menu li:hover > ul {
+  display: flex; /* Using flex to maintain your vertical column layout */
+  visibility: visible;
+  opacity: 1;
+
+  /* When hovering IN, we want the menu to wait */
+  transition-delay: 0.3s;
+}
+
+/* 3. Add the ">" indicator for items with children */
+/* This targets any 'a' tag that has a sibling 'ul' (the submenu) */
+.main-menu li:has(ul) > a::after {
+  content: "\F285"; /* Bootstrap Icon code for chevron-right */
+  font-family: "bootstrap-icons";
+  position: absolute;
+  right: 10px;
+  font-size: 12px;
+  transition: opacity 0.3s;
+  opacity: 0; /* Hidden when sidebar is collapsed */
+}
+
+/* 4. Show the arrow only when sidebar is expanded */
+.tools ul:hover li:has(ul) > a::after {
+  opacity: 1;
+}
+
+/* 5. Styling for nested levels to keep them clean */
+.submenu li, .sub-submenu li {
+  width: 100%;
+}
+
+/* For the 3rd level (sub-submenu), shift it by the same width again */
+.sub-submenu {
+  left: var(--sidebar-width-expanded);
+  background-color: #555 !important; /* Even lighter for the 3rd level */
+}
+
+/* Ensure long text doesn't wrap in submenus either */
+.main-menu .nav-text {
+  white-space: nowrap;
+  /* overflow: hidden; */
+}
+
+/* File Explorer */
+
+.filechooser {
+  display: none;
+  height: 60%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 40%;
+  border: 1px solid black;
+  /* border-radius: 4px 4px 4px 4px; */
+  /* border-radius: calc(5px * var(--ratio)); */
+  box-shadow: 0 0 #0000, 0 0 #0000, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 0;
+  line-height: unset;
+  font-size: 1.2em;
+}
+
+.filechooser[open]  {
+    display: grid;
+    grid-template-rows: 40px 40px 28px 1fr 40px;
+    overflow: unset;
+}
+
+/* reset */
+dialog ul {
+  position: unset;
+  width: unset;
+  height: unset;
+  list-style: none;
+}
+
+dialog a {
+  all: unset;
+  cursor: pointer;
+  margin: 0;
+  color: #444;
+}
+
+dialog .header {
+  padding: 0 10px;
+  background-color: #ddd; /*#3288bd; */
+  line-height: 40px;
+}
+
+dialog .header nav {
+  position: unset;
+}
+
+dialog .header nav ul {
+  display: flex;
+}
+
+dialog .header .space {
+  display: inline-block;
+  width: 40px;
+}
+
+dialog .header nav li:nth-child(2) {
+  margin-left: auto;
+}
+
+.filechooser .submenu {
+  display: block;
+  width: 120px;
+  z-index: 99;
+  position: absolute;
+  border: solid 1px #ccc;
+  /* padding: 10px; */
+  background-color: #eee;
+  box-shadow: #444;
+  box-shadow: 0 0 #0000, 0 0 #0000, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  line-height: 1.4em;
+/* 
+  left: 520px;
+  visibility: hidden; 
+ */
+}
+
+.filechooser .submenu li {
+  cursor: pointer;
+}
+
+.filechooser .submenu li:hover {
+  background-color: #ccc;
+}
+
+.filechooser .submenu li::before {
+  content: "\F26E";
+  font-family: bootstrap-icons !important;
+  vertical-align: middle;
+}
+
+.filechooser .submenu .menuitem::before {
+  visibility: hidden;
+}
+
+.filechooser .submenu .menusep {
+  border-top: solid  1px #ccc;
+}
+
+.filechooser .submenu .menusep::before {
+  content: unset;
+}
+
+
+.filechooser .path {
+  line-height: 40px;
+  border-bottom: solid 1px #ccc;
+  background-color: #f7f7f7;
+}
+
+.filechooser footer {
+  height: unset;
+  padding: 0;
+  line-height: 40px;
+  border-top: solid 1px #ccc;
+  background-color: #eee;
+  text-align: right;
+}
+
+.filechooser footer a {
+  padding: 4px 10px;
+  margin: 0 10px;
+  background-color: #ddd; 
+  border-radius: 4px; 
+}
+
+.filechooser footer a:hover {
+  background-color: #ccc; 
+}
+
+.directory {
+  font-weight: bold;
+}
+
+.filehead {
+  display: grid;
+  grid-template-columns: 31fr 120px 250px;
+  margin: 0;
+  padding: 0;
+  border-bottom: solid 1px #ccc;
+  background-color: #f7f7f7;
+  color: #444;
+  font-size: 0.9em;
+}
+
+.fileheaditem {
+  text-align: center;
+  border-right: solid 1px #ccc;
+  background-color: #f7f7f7;
+}
+
+.filetree {
+  width: 100%;
+  height: 100%;
+  font-size: 1em;
+  /* border: solid 1px black; */
+  background-color: #f7f7f7;
+  color: #444;
+  /*padding: 0px 10px;*/
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+
+/* 
+
+https://codepen.io/bcmdr/pen/VxGKwJ 
+
+.filetree details  {
+  padding: 0;
+  border: unset;
+  margin: 0;
+}
+
+.filetree details[open]  {
+  padding-left: 0;
+}
+
+.filetree details > ul {
+  padding-left: 1.5rem;
+}
+
+.filetree summary {
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.filetree details[open] summary {
+  border: unset;
+  padding: 0;
+  margin: 0;
+}
+*/
+
+.filetree ul {
+  list-style: none;
+  margin: 0;
+}
+
+.filetree li {
+  margin:0 ;
+  padding: 0;
+}
+
+.filetree .selected {
+  background-color: #444;
+}
+
+.filetree .selected .file {
+  color: #fff;
+}
+
+.filetree .selected .file i:last-child {
+  visibility: visible;
+}
+/*
+.filetree .selected::after {
+  content: "\F271";
+  color: #fff;
+  font-family: bootstrap-icons !important;
+  margin-right: 15px;
+}
+
+.filetree .check {
+  margin-left: auto;
+}
+
+.filetree .selected a {
+  color: #eee;
+}
+*/
+
+.filetree a {
+  display: inline-grid;
+  grid-template-columns: 30px 1fr 120px 200px 50px;
+  width: 100%;
+  margin: 0px 10px;
+  padding: 0;
+}
+
+.filetree .file i:last-child {
+  visibility: hidden;
+}
+
+.filetree .size_bytes {
+  text-align: right;
+  margin-right: 15px;
+}
+
+.filetree .mdate {
+  text-align: center;
+}
+
+.popup {
+  display: none;
+  height: 30%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 20%;
+  border: 1px solid black;
+  /* border-radius: 4px 4px 4px 4px; */
+  /* border-radius: calc(5px * var(--ratio)); */
+  box-shadow: 0 0 #0000, 0 0 #0000, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 0;
+  line-height: unset;
+  font-size: 1.2em;
+}
+
+.popup[open]  {
+    display: grid;
+    grid-template-rows: 40px 40px 1fr 40px;
+    overflow: unset;
+}
+
+.popup::backdrop {
+  display: none;
+}
+
+/** Next **/
+
+.h1 {
+  margin: 2rem 0 1rem;
+  font-weight: 900;
+}
+
+.h2 {
+  margin: 2rem 0 1rem;
+  font-weight: 800;
+}
+
+p {
+  color: var(--grey-color);
+  letter-spacing: var(--leading, 0.025em);
+  line-height: 1.625;
+}
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.flex.flex-space-between {
+  justify-content: space-between;
+}
+
+.flex button {
+  margin: 8px auto;
+}
+
+/* Git-like branch */
+
+:root {
+  --color-border: #d0d7de;
+  --color-bg-subtle: #f6f8fa;
+  --color-text: #1f2328;
+  --color-accent: #0969da;
+}
+
+/* body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; } */
+
+/* The Toggle Button */
+.btn-branch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+/*
+  font-weight: 600;
+  font-size: 14px;
+*/
+}
+
+.drop-btn {
+  border: none;
+  cursor: pointer;
+  background-color: var(--background-color);
+  color: #fff;
+  font-family: var(--font-family);
+  font-size: 1.0rem;
+}
+.dropdown-caret {
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--color-text);
+}
+
+/* The Menu Container */
+.dropdown { position: relative; display: inline-block; }
+
+.dropdown-list {
+  display: none;
+  position: absolute;
+  background-color: var(--bg-color-main);;
+  min-width: 100%;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  padding: 12px 16px;
+  z-index: 10;
+}
+
+.dropdown-list li {
+  display: flex;
+  justify-content: left;
+}
+
+.dropdown:hover .dropdown-list {
+  display: flex;
+}
+
+.dropdown-menu {
+  display: none; /* Hidden by default */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  width: 300px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(140,149,159,0.2);
+  z-index: 100;
+}
+
+/* Header & Input
+.dropdown-header {
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+}
+ */
+.dropdown-input-container { padding: 8px; }
+
+#branchInput {
+  width: 100%;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* Branch List 
+.dropdown-list { max-height: 240px; overflow-y: auto; }
+*/
+
+.branch-item {
+  display: block;
+  padding: 8px 30px; /* Space for a checkmark if needed */
+  font-size: 14px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.branch-item:hover { background-color: #f3f4f6; }
+.branch-item.selected { font-weight: 600; }
+
+/* Utility class to show the menu */
+.show { display: block; }
+
+/* Spinner */
+#spinner {
+  z-index: 999;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+}
+
+#spinner .loader {
+  display: inline-block;
+  color: #333;
+  font-size: 10px;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  position: relative;
+  text-indent: -9999em;
+  animation: mulShdSpin 1.3s infinite linear;
+  transform: translateZ(0);
+}
+
+@keyframes mulShdSpin {
+  0%,
+  100% {
+    box-shadow: 0 -3em 0 0.2em, 
+    2em -2em 0 0em, 3em 0 0 -1em, 
+    2em 2em 0 -1em, 0 3em 0 -1em, 
+    -2em 2em 0 -1em, -3em 0 0 -1em, 
+    -2em -2em 0 0;
+  }
+  12.5% {
+    box-shadow: 0 -3em 0 0, 2em -2em 0 0.2em, 
+    3em 0 0 0, 2em 2em 0 -1em, 0 3em 0 -1em, 
+    -2em 2em 0 -1em, -3em 0 0 -1em, 
+    -2em -2em 0 -1em;
+  }
+  25% {
+    box-shadow: 0 -3em 0 -0.5em, 
+    2em -2em 0 0, 3em 0 0 0.2em, 
+    2em 2em 0 0, 0 3em 0 -1em, 
+    -2em 2em 0 -1em, -3em 0 0 -1em, 
+    -2em -2em 0 -1em;
+  }
+  37.5% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em,
+     3em 0em 0 0, 2em 2em 0 0.2em, 0 3em 0 0em, 
+     -2em 2em 0 -1em, -3em 0em 0 -1em, -2em -2em 0 -1em;
+  }
+  50% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em,
+     3em 0 0 -1em, 2em 2em 0 0em, 0 3em 0 0.2em, 
+     -2em 2em 0 0, -3em 0em 0 -1em, -2em -2em 0 -1em;
+  }
+  62.5% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em,
+     3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 0, 
+     -2em 2em 0 0.2em, -3em 0 0 0, -2em -2em 0 -1em;
+  }
+  75% {
+    box-shadow: 0em -3em 0 -1em, 2em -2em 0 -1em, 
+    3em 0em 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, 
+    -2em 2em 0 0, -3em 0em 0 0.2em, -2em -2em 0 0;
+  }
+  87.5% {
+    box-shadow: 0em -3em 0 0, 2em -2em 0 -1em, 
+    3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, 
+    -2em 2em 0 0, -3em 0em 0 0, -2em -2em 0 0.2em;
+  }
+}
+
+/***** Alert popup *****/
+
+/* Resetting the dialog defaults */
+#gdrAlert {
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 400px;
+  max-width: 90%;
+  overflow: hidden; /* Keeps the header corners rounded */
+}
+
+/* Header styling */
+.dialog-header {
+  background-color: #f0f0f0; /* Light gray */
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Close button (the X) */
+.close-icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.close-icon-btn:hover {
+  color: #000;
+}
+
+/* Body & Footer styling */
+.dialog-body {
+  padding: 20px 16px;
+  color: #444;
+  font-family: sans-serif;
+}
+
+.dialog-footer {
+  padding: 12px 16px;
+  text-align: right;
+}
+
+/* Standard Button */
+.btn-primary {
+  background: #007AFF;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Backdrop */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/***************** GRAPHICS *****************/
+
+.grid {
+    display: grid;
+    /* Using variables injected by JS or 1 if no variables provided */
+    gap: 20px;
+    width: 100%;
+    height: 100%; /* The grid will takes full available space */
+}
+
+
+/* canvas {
+  width: auto;
+  height: auto;
+  background-color: rgb(233,171,88);
+} */
+
+
+/* For E-charts */
+/* canvas {
+    width: 50%;    
+    height: 250px;  
+    overflow: visible;
+    display: block;
+    border: 1px solid #000;
+} */
+
+/* D3.js */
+.canvas {
+    width: 100%;
+    height: 250px; /* Fixed height */
+    display: block;
+    overflow: visible; /* To avoid cutting the axes */
+}
+
+/* Optional */
+.canvas svg {
+    width: 100%;
+    height: 100%;
+}
+
+.bar { transition: fill 0.2s; cursor: crosshair; }

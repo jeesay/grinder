@@ -1,29 +1,40 @@
 # Root grr/pyproject.toml
 [build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27", "versioningit"]
+build-backend = "hatchling.build"
 
 [project]
 name = "grinder"
-version = "0.1.0"
-description = "Unified CLI for grinder-core, grinder-client, and grinder-server"
-requires-python = ">=3.10"
+dynamic = ["version"]
+authors = [{name = "Jean-Christophe Taveau", email = "jean-christophe.taveau@u-bordeaux.fr"}]
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+description = "Unified CLI for grinder-core, grinder (client and server)"
+requires-python = ">=3.11"
 dependencies = [
-    "typer>=0.12.0",
+    "fastapi>=0.136.1",
+    "mrcfile>=1.5.4",
+    "numpy>=2.4.0",
+    "pandas>=3.0.0",
+    "polars[all]>=1.39.0",
+    "typer>=0.24.0",
+    "uvicorn>=0.41.0",
+    "star_gate @ git+https://github.com/crazybiocomputing/star_gate@main"
 ]
+
+[tool.hatch.version]
+source = "versioningit"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [project.optional-dependencies]
 core = [
     "grinder-core@ git+https://github.com/jeesay/grinder-core.git@main",
 ]
-client = [
-    "grinder-client@ git+https://github.com/jeesay/grinder-client.git@main",
-]
-server = [
-    "grinder-server@ git+https://github.com/jeesay/grinder-server.git@main",
-]
 all = [
-    "grinder[core,client,server]",
+    "grinder[core]",
 ]
 
 [project.scripts]
